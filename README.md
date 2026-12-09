@@ -39,3 +39,37 @@ stateDiagram-v2
 ```
 
 `refill(n)` нь `n <= 0` үед аль ч төлөвт юу ч өөрчлөхгүй, `false` буцаана (13 шилжилтийн гадна, нэг мөрөөр тэмдэглэв).
+
+## B. Шилжилтийн 100% хамралттай тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| E1 | Эхлэл | new GumballMachine(n) | n > 0 | IDLE | new_positiveGumballs_startsIdle |
+| E2 | Эхлэл | new GumballMachine(n) | n == 0 | SOLD_OUT | new_zeroGumballs_startsSoldOut |
+| 1 | IDLE | insertCoin | — | READY | idle_insertCoin_goesReady |
+| 2 | IDLE | ejectCoin | — | IDLE | idle_ejectCoin_ignored |
+| 3 | IDLE | turnCrank | — | IDLE | idle_turnCrank_ignored |
+| 4 | IDLE | refill(n) | n > 0 | IDLE | idle_refill_addsGumballsStaysIdle |
+| 5 | READY | insertCoin | — | READY | ready_insertCoin_ignored |
+| 6 | READY | ejectCoin | — | IDLE | ready_ejectCoin_goesIdle |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | ready_turnCrank_manyLeft_dispensesAndGoesIdle |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | ready_turnCrank_lastGumball_dispensesAndGoesSoldOut |
+| 9 | READY | refill(n) | n > 0 | READY | ready_refill_addsGumballsStaysReady |
+| 10 | SOLD_OUT | insertCoin | — | SOLD_OUT | soldOut_insertCoin_ignored |
+| 11 | SOLD_OUT | ejectCoin | — | SOLD_OUT | soldOut_ejectCoin_ignored |
+| 12 | SOLD_OUT | turnCrank | — | SOLD_OUT | soldOut_turnCrank_ignored |
+| 13 | SOLD_OUT | refill(n) | n > 0 | IDLE | soldOut_refill_goesIdle |
+| Нэмэлт | IDLE | refill(n) | n <= 0 | IDLE | refill_nonPositive_ignored |
+
+### Тестийн үр дүн
+
+- Үндсэн шилжилт: 13/13 (100%).
+- Эхлэлийн шилжилт: 2/2.
+- Нэмэлт тест: 1.
+- Tests run: 16, Failures: 0, Errors: 0, Skipped: 0.
+- BUILD SUCCESS.
+- Бүтэн гаралт: [mvn-test-B.txt](results/mvn-test-B.txt).
+
+### Юу баталсан, юу баталж чадаагүй вэ?
+
+Бүх 16 тест амжилттай ажилласан нь сонгосон оролтуудын хувьд шилжилт бүрийн шалгасан үр дүн спецификацитай тохирч байгааг харуулж байна. Гэвч шилжилтийн 100% хамралт нь event-үүдийн бүх боломжит дараалал болон машины бүх инвариант зөв байгааг батлахгүй. Иймээс далд алдаа үлдсэн байх боломжтой бөгөөд үүнийг дараагийн хэсэгт model checker ашиглан шалгана.
