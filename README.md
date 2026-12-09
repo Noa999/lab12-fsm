@@ -108,3 +108,24 @@ ExplorerTest.java нь insertCoin, ejectCoin, turnCrank, refill(2) гэсэн 4 
 ### Хэсэг B яагаад алдааг илрүүлээгүй вэ?
 
 Хэсэг B-ийн ready_turnCrank_lastGumball_dispensesAndGoesSoldOut тест нь буцаах утга, очих төлөв, үлдэгдэл болон гаргасан бохины тоог шалгасан боловч hasCoin талбарыг шалгаагүй. Иймээс шилжилтийн 100% хамралттай байсан ч уг алдааг илрүүлээгүй. Харин model checker бүх богино дарааллын төгсгөлд I1-I3 инвариантуудыг шалгаснаар далд алдааг илрүүлсэн.
+
+## D. Алдааг засах ба дахин баталгаажуулах
+
+### D1. Регресс тест — RED
+
+Model checker-ийн олсон хамгийн богино сөрөг жишээ болох insertCoin -> turnCrank дарааллыг regression_lastGumball_clearsCoin нэртэй JUnit тест болгон нэмсэн.
+
+Уг тест нь нэг бохьтой машинаас сүүлийн бохийг гаргасны дараа SOLD_OUT төлөвт шилжиж, hasCoin нь false болсон эсэхийг шалгана.
+
+Засварын өмнөх үр дүн:
+
+- Tests run: 17, Failures: 1, Errors: 0, Skipped: 0.
+- Амжилттай тест: 16.
+- Унасан тест: regression_lastGumball_clearsCoin.
+- Хүлээгдэж буй утга: false.
+- Бодит утга: true.
+- Зөрчигдсөн инвариант: I3.
+- BUILD FAILURE.
+- Бүтэн гаралт: [mvn-test-regression-red.txt](results/mvn-test-regression-red.txt).
+
+Регресс тест нь алдааг дахин үүсгэж чадсан. Энэ шатанд үндсэн кодыг өөрчлөөгүй.
